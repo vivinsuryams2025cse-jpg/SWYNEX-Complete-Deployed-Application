@@ -4,11 +4,16 @@ import com.skillbridge.dto.ApiResponse;
 import com.skillbridge.dto.ConnectionResponse;
 import com.skillbridge.dto.SkillResponse;
 import com.skillbridge.dto.StudentRequest;
+import com.skillbridge.dto.StudentDirectoryResponse;
 import com.skillbridge.dto.StudentResponse;
 import com.skillbridge.service.StudentService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.web.PageableDefault;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -27,8 +32,19 @@ public class StudentController {
         this.studentService = studentService;
     }
 
+    @Operation(summary = "List active students without exposing their email addresses")
+    @GetMapping
+    public ResponseEntity<ApiResponse<Page<StudentDirectoryResponse>>> getStudents(
+            @PageableDefault(size = 20, sort = "fullName", direction = Sort.Direction.ASC) Pageable pageable
+    ) {
+        return ResponseEntity.ok(ApiResponse.success(
+                "Students fetched",
+                studentService.getStudents(pageable)
+        ));
+    }
+
     @Operation(summary = "Get current authenticated student profile")
-    @GetMapping("/me")
+    @GetMapping({"/me", "/profile"})
     public ResponseEntity<ApiResponse<StudentResponse>> getCurrentProfile() {
         return ResponseEntity.ok(ApiResponse.success(
                 "Current student profile fetched",
@@ -37,7 +53,7 @@ public class StudentController {
     }
 
     @Operation(summary = "Update current authenticated student profile")
-    @PutMapping("/me")
+    @PutMapping({"/me", "/profile"})
     public ResponseEntity<ApiResponse<StudentResponse>> updateCurrentProfile(
             @Valid @RequestBody StudentRequest request
     ) {

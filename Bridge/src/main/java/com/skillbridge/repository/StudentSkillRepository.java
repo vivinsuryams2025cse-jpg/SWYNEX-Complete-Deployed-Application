@@ -17,6 +17,8 @@ public interface StudentSkillRepository extends JpaRepository<StudentSkill, Long
 
     List<StudentSkill> findByStudentId(Long studentId);
 
+    List<StudentSkill> findByStudentIdIn(List<Long> studentIds);
+
     Page<StudentSkill> findByStudentId(Long studentId, Pageable pageable);
 
     List<StudentSkill> findByStudentIdAndSkillType(Long studentId, SkillType skillType);

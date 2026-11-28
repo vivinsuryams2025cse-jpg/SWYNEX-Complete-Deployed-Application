@@ -1,107 +1,48 @@
-import { useState } from 'react'
-import heroImage from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
+import { Navigate, Route, Routes } from 'react-router-dom'
+import AppLayout from './components/AppLayout.jsx'
+import ProtectedRoute from './components/ProtectedRoute.jsx'
+import AdminPage from './pages/AdminPage.jsx'
+import DashboardPage from './pages/DashboardPage.jsx'
+import ExplorePage from './pages/ExplorePage.jsx'
+import LandingPage from './pages/LandingPage.jsx'
+import LoginPage from './pages/LoginPage.jsx'
+import NotificationsPage from './pages/NotificationsPage.jsx'
+import ProfilePage from './pages/ProfilePage.jsx'
+import RegisterPage from './pages/RegisterPage.jsx'
+import RequestsPage from './pages/RequestsPage.jsx'
+import SkillsPage from './pages/SkillsPage.jsx'
 import './App.css'
 
-function App() {
-  const [count, setCount] = useState(0)
-
+function StudentArea({ children }) {
   return (
-    <div className="starter-page">
-      <main>
-        <section className="hero-section" aria-labelledby="hero-title">
-          <div className="hero-graphic" aria-label="React and Vite logos">
-            <img className="hero-base" src={heroImage} alt="" />
-            <img className="hero-react" src={reactLogo} alt="React" />
-            <img className="hero-vite" src={viteLogo} alt="Vite" />
-          </div>
-
-          <div className="hero-copy">
-            <h1 id="hero-title">Get started</h1>
-            <p>
-              Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-            </p>
-          </div>
-
-          <button
-            className="counter-button"
-            type="button"
-            onClick={() => setCount((currentCount) => currentCount + 1)}
-          >
-            Count is {count}
-          </button>
-        </section>
-
-        <section className="resources" aria-label="Resources and community">
-          <article className="resource-card">
-            <svg className="resource-icon" role="presentation" aria-hidden="true">
-              <use href="/icons.svg#documentation-icon" />
-            </svg>
-            <h2>Documentation</h2>
-            <p>Your questions, answered</p>
-            <ul className="resource-links">
-              <li>
-                <a href="https://vite.dev/" target="_blank" rel="noreferrer">
-                  <img className="vite-link-logo" src={viteLogo} alt="" />
-                  Explore Vite
-                </a>
-              </li>
-              <li>
-                <a href="https://react.dev/" target="_blank" rel="noreferrer">
-                  <img className="react-link-logo" src={reactLogo} alt="" />
-                  Learn more
-                </a>
-              </li>
-            </ul>
-          </article>
-
-          <article className="resource-card community-card">
-            <svg className="resource-icon" role="presentation" aria-hidden="true">
-              <use href="/icons.svg#social-icon" />
-            </svg>
-            <h2>Connect with us</h2>
-            <p>Join the Vite community</p>
-            <ul className="resource-links social-links">
-              <li>
-                <a href="https://github.com/vitejs/vite" target="_blank" rel="noreferrer">
-                  <svg className="social-icon" role="presentation" aria-hidden="true">
-                    <use href="/icons.svg#github-icon" />
-                  </svg>
-                  GitHub
-                </a>
-              </li>
-              <li>
-                <a href="https://chat.vite.dev/" target="_blank" rel="noreferrer">
-                  <svg className="social-icon" role="presentation" aria-hidden="true">
-                    <use href="/icons.svg#discord-icon" />
-                  </svg>
-                  Discord
-                </a>
-              </li>
-              <li>
-                <a href="https://x.com/vite_js" target="_blank" rel="noreferrer">
-                  <svg className="social-icon" role="presentation" aria-hidden="true">
-                    <use href="/icons.svg#x-icon" />
-                  </svg>
-                  X.com
-                </a>
-              </li>
-              <li>
-                <a href="https://bsky.app/profile/vite.dev" target="_blank" rel="noreferrer">
-                  <svg className="social-icon" role="presentation" aria-hidden="true">
-                    <use href="/icons.svg#bluesky-icon" />
-                  </svg>
-                  Bluesky
-                </a>
-              </li>
-            </ul>
-          </article>
-        </section>
-      </main>
-      <div className="page-spacer" aria-hidden="true" />
-    </div>
+    <ProtectedRoute role="STUDENT">
+      <AppLayout>{children}</AppLayout>
+    </ProtectedRoute>
   )
 }
 
-export default App
+function AdminArea({ children }) {
+  return (
+    <ProtectedRoute role="ADMIN">
+      <AppLayout>{children}</AppLayout>
+    </ProtectedRoute>
+  )
+}
+
+export default function App() {
+  return (
+    <Routes>
+      <Route path="/" element={<LandingPage />} />
+      <Route path="/login" element={<LoginPage />} />
+      <Route path="/register" element={<RegisterPage />} />
+      <Route path="/dashboard" element={<StudentArea><DashboardPage /></StudentArea>} />
+      <Route path="/explore" element={<StudentArea><ExplorePage /></StudentArea>} />
+      <Route path="/skills" element={<StudentArea><SkillsPage /></StudentArea>} />
+      <Route path="/requests" element={<StudentArea><RequestsPage /></StudentArea>} />
+      <Route path="/notifications" element={<StudentArea><NotificationsPage /></StudentArea>} />
+      <Route path="/profile" element={<StudentArea><ProfilePage /></StudentArea>} />
+      <Route path="/admin" element={<AdminArea><AdminPage /></AdminArea>} />
+      <Route path="*" element={<Navigate to="/" replace />} />
+    </Routes>
+  )
+}

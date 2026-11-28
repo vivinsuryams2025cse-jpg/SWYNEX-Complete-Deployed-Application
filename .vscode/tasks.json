@@ -1,0 +1,19 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "SkillBridge Backend (local H2)",
+      "type": "shell",
+      "command": "${workspaceFolder}\\Bridge\\mvnw.cmd",
+      "args": [
+        "spring-boot:run"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}\\Bridge",
+        "env": {
+          "SPRING_PROFILES_ACTIVE": "local"
+        }
+      }
+    }
+  ]
+}

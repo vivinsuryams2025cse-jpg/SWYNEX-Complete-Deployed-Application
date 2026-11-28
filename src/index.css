@@ -9,5 +9,20 @@ body,
 }
 
 body {
+  min-width: 320px;
   margin: 0;
+  background: #f7f8fc;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button:focus:not(:focus-visible),
+a:focus:not(:focus-visible) {
+  outline: none;
 }

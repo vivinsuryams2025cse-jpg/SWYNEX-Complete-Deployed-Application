@@ -25,6 +25,8 @@ public interface StudentRepository extends JpaRepository<Student, Long> {
 
     Page<Student> findByRole(UserRole role, Pageable pageable);
 
+    Page<Student> findByRoleAndEnabledTrueAndIdNot(UserRole role, Long id, Pageable pageable);
+
     @Query("""
             SELECT DISTINCT s FROM Student s
             WHERE s.id <> :currentStudentId

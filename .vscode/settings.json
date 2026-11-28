@@ -1,0 +1,9 @@
+{
+  "java.import.exclusions": [
+    "**/Bridge-backup/**",
+    "**/node_modules/**",
+    "**/.git/**",
+    "**/target/**"
+  ],
+  "java.configuration.updateBuildConfiguration": "interactive"
+}
